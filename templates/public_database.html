@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Public Scam Database' if lang == 'en' else 'सार्वजनिक ठगी डाटाबेस' }} - ScamAlert Nepal{% endblock
+%}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2563eb;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --success: #28a745;
+        --info: #17a2b8;
+    }
+
+    .lang-switcher {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 1000;
+    }
+
+    .lang-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        border: 2px solid var(--primary);
+        background: white;
+        color: var(--primary);
+        transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .search-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        color: white;
+    }
+
+    .search-card h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .safety-badge {
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .scam-tactic-card {
+        transition: all 0.3s;
+        border-left: 4px solid var(--primary);
+    }
+
+    .scam-tactic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .tip-card {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s;
+    }
+
+    .tip-card:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .alert-ticker {
+        background: #dc3545;
+        color: white;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+    .ticker-content {
+        display: flex;
+        animation: scroll 20s linear infinite;
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    .authority-card {
+        border: 2px solid #e9ecef;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        transition: all 0.3s;
+        height: 100%;
+    }
+
+    .authority-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+    }
+</style>
+
+<!-- Language Switcher -->
+<div class="lang-switcher">
+    <a href="?{% for key, value in request.args.items() %}{% if key != 'lang' %}{{ key }}={{ value }}&{% endif %}{% endfor %}lang=en"
+        class="lang-btn {% if lang == 'en' %}active{% endif %}">English</a>
+    <a href="?{% for key, value in request.args.items() %}{% if key != 'lang' %}{{ key }}={{ value }}&{% endif %}{% endfor %}lang=ne"
+        class="lang-btn {% if lang == 'ne' %}active{% endif %}">नेपाली</a>
+</div>
+
+<div class="container py-5">
+    <!-- Real-time Alerts Ticker -->
+    {% if latest_scams %}
+    <div class="alert-ticker">
+        <div class="ticker-content">
+            <span class="me-4"><strong>⚠️ {{ 'LATEST SCAMS' if lang == 'en' else 'नवीनतम घोटाला' }}:</strong></span>
+            {% for scam in latest_scams %}
+            <span class="me-4">• {{ scam.type }}: {{ scam.description }}</span>
+            {% endfor %}
+            <!-- Duplicate for seamless scroll -->
+            {% for scam in latest_scams %}
+            <span class="me-4">• {{ scam.type }}: {{ scam.description }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Safety Rating / Search Results -->
+            {% if safety_rating %}
+            <div class="card mb-4 border-{{ safety_rating.color }} shadow safety-badge">
+                <div class="card-body text-center p-4">
+                    <h2 class="text-{{ safety_rating.color }} fw-bold mb-3">
+                        <i class="fas {{ safety_rating.icon }} fa-3x mb-3"></i><br>
+                        {{ safety_rating.status }}
+                    </h2>
+                    <p class="mb-0 fs-5">
+                        {{ 'We found' if lang == 'en' else 'हामीले फेला पार्यौं' }} <strong>{{ safety_rating.count
+                            }}</strong>
+                        {{ 'report(s) matching your search.' if lang == 'en' else 'रिपोर्ट(हरू) तपाईंको खोजसँग मेल
+                        खान्छ।' }}
+                        {% if safety_rating.count > 0 %}
+                        <br><span class="text-danger fw-bold">
+                            {{ '⚠️ Exercise extreme caution. This identifier has been reported multiple times.' if lang
+                            == 'en' else '⚠️ अत्यन्त सावधानी अपनाउनुहोस्। यो पहिचानकर्ता धेरै पटक रिपोर्ट गरिएको छ।' }}
+                        </span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Results List -->
+            {% if results %}
+            <h3 class="mb-3">
+                <i class="fas fa-list"></i> {{ 'Reported Incidents' if lang == 'en' else 'रिपोर्ट गरिएका घटनाहरू' }}
+            </h3>
+            <div class="list-group mb-5">
+                {% for item in results %}
+                <div class="list-group-item border-start-0 border-end-0 mb-3 shadow-sm rounded">
+                    <div class="d-flex w-100 justify-content-between align-items-start">
+                        <h5 class="mb-1 text-danger">
+                            <i class="fas fa-exclamation-triangle"></i> {{ item.type or 'Unknown Scam' }}
+                        </h5>
+                        <small class="text-muted">{{ item.date.strftime('%Y-%m-%d') if item.date else 'Recently'
+                            }}</small>
+                    </div>
+                    <p class="mb-2">{{ item.description }}</p>
+                    <small class="text-muted">
+                        <i class="fas fa-id-card"></i> {{ 'Contact' if lang == 'en' else 'सम्पर्क' }}: <strong>{{
+                            item.contact or 'N/A' }}</strong> |
+                        <i class="fas fa-map-marker-alt"></i> {{ item.location or 'Nepal' }}
+                        {% if item.has_evidence %}
+                        | <i class="fas fa-paperclip"></i> <span class="badge bg-info">{{ 'Evidence Attached' if lang ==
+                            'en' else 'प्रमाण संलग्न' }}</span>
+                        {% endif %}
+                    </small>
+                </div>
+                {% endfor %}
+            </div>
+            {% elif query and not safety_rating %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> {{ 'No public reports found matching your criteria.' if lang == 'en'
+                else 'तपाईंको मापदण्डसँग मेल खाने कुनै सार्वजनिक रिपोर्ट फेला परेन।' }}
+            </div>
+            {% endif %}
+
+            <!-- Common Scam Tactics Section -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-shield-alt"></i> {{ 'Common Scam Tactics in Nepal' if lang == 'en' else
+                        'नेपालमा सामान्य घोटाला रणनीतिहरू' }}
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        {% for scam in common_scams %}
+                        <div class="col-md-6">
+                            <div class="scam-tactic-card card h-100 border-{{ scam.color }}">
+                                <div class="card-body">
+                                    <h5>
+                                        <i class="fas {{ scam.icon }} text-{{ scam.color }}"></i>
+                                        {{ scam.title if lang == 'en' else scam.get('title_ne', scam.title) }}
+                                    </h5>
+                                    <p class="small mb-0">
+                                        {{ scam.description if lang == 'en' else scam.get('description_ne',
+                                        scam.description) }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preventative Tips Section -->
+            <div class="card shadow-sm border-success mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-lightbulb"></i> {{ 'Preventative Tips - How to Stay Safe' if lang == 'en' else
+                        'रोकथाम सुझावहरू - कसरी सुरक्षित रहने' }}
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    {% for tip in prevention_tips %}
+                    <div class="tip-card">
+                        <div class="d-flex align-items-start">
+                            <i class="fas {{ tip.icon }} fa-2x text-success me-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">{{ tip.title }}</h6>
+                                <p class="small mb-0 text-muted">
+                                    {{ tip.tip if lang == 'en' else tip.get('tip_ne', tip.tip) }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Anonymous Report Form -->
+            <div class="card shadow border-0 mt-4" id="anonymous-report">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-secret"></i> {{ 'Submit Anonymous Report' if lang == 'en' else 'गुमनाम
+                        रिपोर्ट पेश गर्नुहोस्' }}
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-3">
+                        <i class="fas fa-shield-alt"></i> {{ 'Your identity is protected. No registration required.
+                        Please provide accurate details to help the community.' if lang == 'en' else 'तपाईंको पहिचान
+                        सुरक्षित छ। कुनै दर्ता आवश्यक छैन। समुदायलाई मद्दत गर्न सही विवरण प्रदान गर्नुहोस्।' }}
+                    </p>
+
+                    <form action="{{ url_for('submit_anonymous_report') }}" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">{{ 'Scam Title' if lang == 'en' else 'घोटाला शीर्षक' }}</label>
+                            <input type="text" name="title" class="form-control"
+                                placeholder="{{ 'e.g. Fake Job Offer from XYZ' if lang == 'en' else 'उदाहरणका लागि: XYZ बाट नक्कली जागिर प्रस्ताव' }}"
+                                required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ 'Scam Type' if lang == 'en' else 'घोटाला प्रकार' }}</label>
+                                <select name="scam_type" class="form-select">
+                                    <option value="Phishing & OTP Theft">{{ 'Phishing & OTP Theft' if lang == 'en' else
+                                        'फिसिङ र OTP चोरी' }}</option>
+                                    <option value="Online Shopping">{{ 'Online Shopping' if lang == 'en' else 'अनलाइन
+                                        किनमेल' }}</option>
+                                    <option value="Lottery/Prize">{{ 'Lottery/Prize' if lang == 'en' else
+                                        'लटरी/पुरस्कार' }}</option>
+                                    <option value="Investment/Crypto">{{ 'Investment/Crypto' if lang == 'en' else
+                                        'लगानी/क्रिप्टो' }}</option>
+                                    <option value="Job/Employment">{{ 'Job/Employment' if lang == 'en' else 'रोजगार' }}
+                                    </option>
+                                    <option value="Rental/Accommodation">{{ 'Rental/Accommodation' if lang == 'en' else
+                                        'भाडा/आवास' }}</option>
+                                    <option value="Other">{{ 'Other' if lang == 'en' else 'अन्य' }}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">{{ 'Scammer Contact (Phone/Email/Social)' if lang == 'en' else
+                                    'धोखेबाज सम्पर्क (फोन/इमेल/सोशल)' }}</label>
+                                <input type="text" name="contact_number" class="form-control"
+                                    placeholder="{{ 'e.g. 9800000000, facebook.com/scammer' if lang == 'en' else 'उदाहरणका लागि: 9800000000, facebook.com/scammer' }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ 'Description' if lang == 'en' else 'विवरण' }}</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                placeholder="{{ 'What happened? What did they ask for? Provide as much detail as possible...' if lang == 'en' else 'के भयो? तिनीहरूले के मागे? सकेसम्म धेरै विवरण प्रदान गर्नुहोस्...' }}"
+                                required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ 'Evidence (Screenshots/Images)' if lang == 'en' else 'प्रमाण
+                                (स्क्रिनशटहरू/छविहरू)' }}</label>
+                            <input type="file" name="evidence_files" class="form-control" accept="image/*" multiple>
+                            <div class="form-text">{{ 'Upload screenshots of chat, SMS, or call logs.' if lang == 'en'
+                                else 'च्याट, SMS, वा कल लगहरूको स्क्रिनशटहरू अपलोड गर्नुहोस्।' }}</div>
+                        </div>
+
+                        <div class="alert alert-warning py-2 small">
+                            <i class="fas fa-exclamation-triangle"></i> {{ 'False reporting is a punishable offense. By
+                            submitting, you confirm this information is true.' if lang == 'en' else 'झूठा रिपोर्टिङ एक
+                            दण्डनीय अपराध हो। पेश गरेर, तपाईं यो जानकारी सत्य हो भनेर पुष्टि गर्नुहुन्छ।' }}
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 fw-bold btn-lg">
+                            <i class="fas fa-flag"></i> {{ 'Submit Report Anonymously' if lang == 'en' else 'गुमनाम
+                            रूपमा रिपोर्ट पेश गर्नुहोस्' }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px;">
+                <!-- Direct Reporting to Authorities -->
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-phone-alt"></i> {{ 'Report to Authorities' if lang == 'en' else
+                            'अधिकारीहरूलाई रिपोर्ट गर्नुहोस्' }}
+                        </h5>
+                    </div>
+                    <div class="card-body p-3">
+                        <p class="small mb-3">
+                            {{ 'For legal action, file official reports with these agencies:' if lang == 'en' else
+                            'कानुनी कारवाहीको लागि, यी एजेन्सीहरूमा आधिकारिक रिपोर्टहरू फाइल गर्नुहोस्:' }}
+                        </p>
+
+                        {% for authority in authority_contacts %}
+                        <div class="authority-card mb-3">
+                            <h6 class="fw-bold text-danger">
+                                <i class="fas fa-shield-alt"></i> {{ authority.name }}
+                            </h6>
+                            <p class="small mb-2">{{ authority.description if lang == 'en' else
+                                authority.get('description_ne', authority.description) }}</p>
+                            <div class="d-grid gap-2">
+                                <a href="tel:{{ authority.phone }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-phone"></i> {{ authority.phone }}
+                                </a>
+                                <a href="mailto:{{ authority.email }}" class="btn btn-sm btn-outline-secondary">
+                                    <i class="fas fa-envelope"></i> {{ 'Email' if lang == 'en' else 'इमेल' }}
+                                </a>
+                                <a href="{{ authority.portal }}" target="_blank" class="btn btn-sm btn-success">
+                                    <i class="fas fa-external-link-alt"></i> {{ 'File Report Online' if lang == 'en'
+                                    else 'अनलाइन रिपोर्ट फाइल गर्नुहोस्' }}
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="card shadow-sm bg-light">
+                    <div class="card-body">
+                        <h6><i class="fas fa-balance-scale"></i> {{ 'Important Disclaimer' if lang == 'en' else
+                            'महत्त्वपूर्ण अस्वीकरण' }}</h6>
+                        <p class="small text-muted mb-0">
+                            {{ 'This database is community-driven for informational purposes.' if lang == 'en' else 'यो
+                            डाटाबेस सूचनात्मक उद्देश्यका लागि समुदाय-संचालित छ।' }}
+                            <strong>{{ 'This is NOT a formal police report.' if lang == 'en' else 'यो औपचारिक प्रहरी
+                                रिपोर्ट होइन।' }}</strong>
+                            {{ 'For legal action, file an FIR at your local police station or via the Cyber Bureau
+                            portal.' if lang == 'en' else 'कानुनी कारवाहीको लागि, तपाईंको स्थानीय प्रहरी स्टेशन वा साइबर
+                            ब्यूरो पोर्टल मार्फत FIR फाइल गर्नुहोस्।' }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Smooth scroll to report form
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.location.hash === '#report') {
+            document.getElementById('anonymous-report').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+</script>
+{% endblock %}

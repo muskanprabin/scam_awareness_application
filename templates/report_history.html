@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}My Scam Reports{% endblock %}
+
+{% block content %}
+<h2>My Submitted Reports</h2>
+
+{% if reports %}
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Submitted On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.report_id }}</td>
+            <td>{{ report.title }}</td>
+            <td>{{ report.description }}</td>
+            <td>
+                {% if report.status == 'pending' %}
+                    <span style="color:orange; font-weight:bold;">Pending</span>
+                {% elif report.status == 'approved' %}
+                    <span style="color:green; font-weight:bold;">Approved</span>
+                {% elif report.status == 'rejected' %}
+                    <span style="color:red; font-weight:bold;">Rejected</span>
+                {% endif %}
+            </td>
+            <td>{{ report.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You have not submitted any reports yet.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('submit_report') }}">Submit a New Report</a>
+{% endblock %}

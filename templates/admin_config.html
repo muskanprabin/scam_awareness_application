@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Configuration - ScamAlert Nepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #4a4a4a;
+            --accent: #0066cc;
+            --bg: #ffffff;
+            --bg-light: #f8f9fa;
+            --border: #e0e0e0;
+            --text: #212529;
+            --text-light: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .config-section {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .config-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-light); text-decoration: none; font-size: 0.9rem;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+        <div class="page-header">
+            <h1><i class="fas fa-cog"></i> System Configuration</h1>
+        </div>
+
+        <form method="POST" action="{{ url_for('admin_config') }}">
+            <div class="config-section">
+                <h2>Auto-Moderation Settings</h2>
+                
+                <div class="form-group">
+                    <div class="toggle-switch">
+                        <label>Enable Auto-Approval</label>
+                        <label class="switch">
+                            <input type="checkbox" name="auto_approval" {% if config.auto_approval %}checked{% endif %}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <small>Automatically approve reports that meet certain criteria</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="auto_approval_score">Minimum Auto-Approval Score</label>
+                    <input type="number" id="auto_approval_score" name="auto_approval_score" 
+                           value="{{ config.auto_approval_score or 70 }}" min="0" max="100">
+                    <small>Reports with score above this will be auto-approved</small>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-switch">
+                        <label>Flag High Priority Reports</label>
+                        <label class="switch">
+                            <input type="checkbox" name="flag_high_priority" {% if config.flag_high_priority %}checked{% endif %}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <small>Automatically flag high priority reports for manual review</small>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h2>Notification Settings</h2>
+                
+                <div class="form-group">
+                    <div class="toggle-switch">
+                        <label>Email Notifications</label>
+                        <label class="switch">
+                            <input type="checkbox" name="email_notifications" {% if config.email_notifications %}checked{% endif %}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notification_email">Notification Email</label>
+                    <input type="email" id="notification_email" name="notification_email" 
+                           value="{{ config.notification_email or '' }}">
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h2>System Limits</h2>
+                
+                <div class="form-group">
+                    <label for="max_file_size">Max File Size (MB)</label>
+                    <input type="number" id="max_file_size" name="max_file_size" 
+                           value="{{ config.max_file_size or 5 }}" min="1" max="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="max_files_per_report">Max Files Per Report</label>
+                    <input type="number" id="max_files_per_report" name="max_files_per_report" 
+                           value="{{ config.max_files_per_report or 5 }}" min="1" max="10">
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Configuration
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

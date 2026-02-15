@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending Scams & Resources - ScamAlert Nepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-dark: #1e293b;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-light: #64748b;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .main {
+            padding: 2.5rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: linear-gradient(135deg, #fee2e2, #fef3c7);
+            border-left: 4px solid var(--danger);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert-banner i {
+            font-size: 1.5rem;
+            color: var(--danger);
+        }
+
+        .alert-banner-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-banner-content p {
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Trending Cards */
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .trend-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            position: relative;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .trend-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .trend-rank {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .trend-rank.top1 {
+            background: #fbbf24;
+            color: var(--text);
+        }
+
+        .trend-rank.top2 {
+            background: #94a3b8;
+        }
+
+        .trend-rank.top3 {
+            background: #fb923c;
+        }
+
+        .trend-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            padding-right: 50px;
+        }
+
+        .trend-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .trend-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .trend-description {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .trend-bar {
+            height: 6px;
+            background: var(--bg-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .trend-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            transition: width 0.3s;
+        }
+
+        /* Scam Database */
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .category-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .category-badge {
+            background: var(--danger);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .category-badge.medium {
+            background: var(--warning);
+        }
+
+        .category-badge.low {
+            background: var(--success);
+        }
+
+        .category-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-count {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Report Form */
+        .report-form {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: var(--bg-light);
+        }
+
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Official Contacts */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover {
+            background: var(--bg-light);
+        }
+
+        /* Verified Feed */
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feed-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .feed-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feed-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feed-content {
+            flex: 1;
+        }
+
+        .feed-source {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .feed-text {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .feed-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .feed-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Red Flag Checklist */
+        .checklist-container {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .checklist-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .checklist-intro h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-intro p {
+            color: var(--text-light);
+        }
+
+        .question-group {
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+        }
+
+        .question-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border);
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox-custom:checked {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .result-box.high-risk {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+        }
+
+        .result-box.medium-risk {
+            background: #fef3c7;
+            border: 2px solid var(--warning);
+        }
+
+        .result-box.low-risk {
+            background: #d1fae5;
+            border: 2px solid var(--success);
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-description {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .trending-grid,
+            .category-grid,
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-nav {
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i> ScamAlert Nepal
+                </div>
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('public_database') }}">Database</a>
+                    <a href="{{ url_for('trending_scams') }}">Trending</a>
+                    <a href="{{ url_for('scam_map') }}">Map</a>
+                    <a href="{{ url_for('educational_resources') }}">Learn</a>
+                    <a href="{{ url_for('anonymous_report') }}">Report</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>Scam Awareness Hub</h1>
+                <p>Your one-stop resource for scam prevention, reporting, and official assistance</p>
+            </div>
+
+            <div class="alert-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="alert-banner-content">
+                    <h3>Stay Vigilant!</h3>
+                    <p>These scams are currently active in Nepal. Be cautious and verify before sharing personal
+                        information or making payments.</p>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="trending">
+                    <i class="fas fa-chart-line"></i> Trending Scams
+                </button>
+                <button class="tab-btn" data-tab="database">
+                    <i class="fas fa-database"></i> Scam Database
+                </button>
+                <button class="tab-btn" data-tab="report">
+                    <i class="fas fa-flag"></i> Report Scam
+                </button>
+                <button class="tab-btn" data-tab="contacts">
+                    <i class="fas fa-phone"></i> Official Contacts
+                </button>
+                <button class="tab-btn" data-tab="feed">
+                    <i class="fas fa-rss"></i> Official Updates
+                </button>
+                <button class="tab-btn" data-tab="checklist">
+                    <i class="fas fa-tasks"></i> Red Flag Check
+                </button>
+            </div>
+
+            <!-- Tab 1: Trending Scams -->
+            <div class="tab-content active" id="trending">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Most Reported Scams in Nepal (Last 30 Days)</h2>
+                {% if trending_scams %}
+                <div class="trending-grid">
+                    {% for scam in trending_scams %}
+                    <div class="trend-card">
+                        <div class="trend-rank {% if loop.index <= 3 %}top{{ loop.index }}{% endif %}">
+                            {{ loop.index }}
+                        </div>
+                        <h3 class="trend-title">{{ scam.scam_type or 'Unknown Type' }}</h3>
+                        <div class="trend-stats">
+                            <span><i class="fas fa-flag"></i> {{ scam.count }} reports</span>
+                            {% if scam.locations %}
+                            <span><i class="fas fa-map-marker-alt"></i> {{ scam.locations|length }} locations</span>
+                            {% endif %}
+                        </div>
+                        <p class="trend-description">
+                            {{ scam.description[:150] if scam.description else 'Multiple reports of this scam type have
+                            been received recently.' }}...
+                        </p>
+                        <div class="trend-bar">
+                            <div class="trend-bar-fill" style="width: {{ (scam.count / max_count * 100)|round }}%">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <!-- Nepal-Specific Scam Data -->
+                <div
+                    style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #bae6fd; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.25rem;">
+                        <i class="fas fa-chart-bar"></i> Data Snapshot (Jan 2026 – Nepal)
+                    </h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">Based on reports submitted to cybercrime
+                        monitoring platforms and public complaints</p>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--text);">
+                    <i class="fas fa-fire" style="color: var(--danger);"></i> Top 7 Most Reported Scams
+                </h3>
+
+                {% for scam in nepal_top_scams %}
+                <div
+                    style="background: var(--bg); border: 1px solid var(--border); border-left: 4px solid {% if scam.frequency_class == 'danger' %}var(--danger){% elif scam.frequency_class == 'warning' %}var(--warning){% else %}var(--success){% endif %}; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow);">
+                    <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                        <div
+                            style="width: 60px; height: 60px; background: linear-gradient(135deg, {% if scam.frequency_class == 'danger' %}#fee2e2, #fecaca{% elif scam.frequency_class == 'warning' %}#fef3c7, #fde68a{% else %}#d1fae5, #a7f3d0{% endif %}); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.75rem;">
+                            <i class="fas {{ scam.icon }}"
+                                style="color: {% if scam.frequency_class == 'danger' %}var(--danger){% elif scam.frequency_class == 'warning' %}var(--warning){% else %}var(--success){% endif %};"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                                <h4 style="font-size: 1.25rem; font-weight: 700; color: var(--text); margin: 0;">
+                                    {{ scam.rank }}. {{ scam.name }}
+                                </h4>
+                                <span
+                                    style="padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; font-weight: 700; background: {% if scam.frequency_class == 'danger' %}var(--danger){% elif scam.frequency_class == 'warning' %}var(--warning){% else %}var(--success){% endif %}; color: white;">
+                                    {{ scam.frequency }}
+                                </span>
+                            </div>
+                            <p
+                                style="color: var(--text); line-height: 1.6; margin-bottom: 0.75rem; font-size: 0.95rem;">
+                                {{ scam.description }}
+                            </p>
+                            <div
+                                style="background: var(--bg-light); padding: 0.75rem 1rem; border-radius: 0.5rem; border-left: 3px solid var(--primary);">
+                                <strong style="color: var(--primary); font-size: 0.9rem;">Impact:</strong>
+                                <span style="color: var(--text); font-size: 0.9rem; margin-left: 0.5rem;">{{ scam.impact
+                                    }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Key Data Insights -->
+                <div style="margin-top: 3rem;">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--text);">
+                        <i class="fas fa-chart-pie" style="color: var(--primary);"></i> Key Data Insights (Jan 2026)
+                    </h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+                        <!-- Daily Reports Card -->
+                        <div
+                            style="background: linear-gradient(135deg, #fee2e2, #fecaca); border-radius: 0.75rem; padding: 1.5rem; text-align: center;">
+                            <div
+                                style="font-size: 2.5rem; font-weight: 700; color: var(--danger); margin-bottom: 0.5rem;">
+                                {{ key_insights.daily_reports }}
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text); font-weight: 600;">
+                                {{ key_insights.daily_reports_desc }}
+                            </div>
+                        </div>
+
+                        <!-- Target Platforms Card -->
+                        <div
+                            style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); border-radius: 0.75rem; padding: 1.5rem;">
+                            <div
+                                style="font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; text-align: center;">
+                                <i class="fas fa-mobile-alt"></i> Most Targeted Platforms
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                {% for platform in key_insights.target_platforms %}
+                                <div
+                                    style="background: white; padding: 0.5rem 1rem; border-radius: 0.5rem; font-size: 0.9rem; color: var(--text);">
+                                    <i class="fas fa-check-circle"
+                                        style="color: var(--primary); margin-right: 0.5rem;"></i>{{ platform }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Target Demographic Card -->
+                        <div
+                            style="background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 0.75rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                            <i class="fas fa-users"
+                                style="font-size: 2.5rem; color: var(--warning); margin-bottom: 0.75rem;"></i>
+                            <div style="font-size: 1.1rem; font-weight: 600; color: var(--text); line-height: 1.4;">
+                                {{ key_insights.target_demographic }}
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.25rem;">involved in
+                                fraud</div>
+                        </div>
+
+                        <!-- Emerging Threat Card -->
+                        <div
+                            style="grid-column: 1 / -1; background: linear-gradient(135deg, #fce7f3, #fbcfe8); border-radius: 0.75rem; padding: 1.5rem; border-left: 4px solid #ec4899;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #ec4899;"></i>
+                                <div>
+                                    <div style="font-weight: 700; color: #831843; margin-bottom: 0.25rem;">⚠️ Emerging
+                                        Threat</div>
+                                    <div style="color: #831843; font-size: 0.95rem;">{{ key_insights.emerging_threat }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Tips -->
+                <div
+                    style="margin-top: 3rem; background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-radius: 0.75rem; padding: 2rem; border: 2px solid var(--success);">
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; color: #065f46; text-align: center;">
+                        <i class="fas fa-shield-alt"></i> Stay Alert. Stay Safe.
+                    </h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        {% for tip in safety_tips %}
+                        <div
+                            style="background: white; border-radius: 0.5rem; padding: 1rem; display: flex; align-items: start; gap: 0.75rem;">
+                            <i class="fas {{ tip.icon }}"
+                                style="font-size: 1.5rem; color: var(--success); flex-shrink: 0; margin-top: 0.25rem;"></i>
+                            <p style="color: var(--text); font-size: 0.9rem; line-height: 1.5; margin: 0;">{{ tip.tip }}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Tab 2: Scam Database -->
+            <div class="tab-content" id="database">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Searchable Scam Directory</h2>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput"
+                        placeholder="Search for scams by keyword, phone number, or description...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="category-grid" id="categoryGrid">
+                    {% if categories %}
+                    {% for cat in categories %}
+                    <div class="category-card" data-category="{{ cat[0] }}">
+                        <div class="category-header">
+                            <h3 class="category-name">{{ cat[0] }}</h3>
+                            <span class="category-badge {{ cat[2] or 'medium' }}">{{ (cat[2] or 'medium')|upper
+                                }}</span>
+                        </div>
+                        <p class="category-description">{{ cat[1] or 'Common scam type in Nepal' }}</p>
+                        <p class="category-count">
+                            {% for db in scam_database %}
+                            {% if db[0] == cat[0] %}
+                            {{ db[1] }} reported cases
+                            {% endif %}
+                            {% endfor %}
+                        </p>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p style="grid-column: 1/-1; text-align: center; color: var(--text-light);">No categories available
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Tab 3: Report Scam -->
+            <div class="tab-content" id="report">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem; text-align: center;">Report a Scam (No Login
+                    Required)</h2>
+                <form class="report-form" action="{{ url_for('submit_anonymous_report') }}" method="POST"
+                    enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label class="form-label">Scam Type *</label>
+                        <select name="scam_type" class="form-select" required>
+                            <option value="">-- Select Scam Type --</option>
+                            {% if categories %}
+                            {% for cat in categories %}
+                            <option value="{{ cat[0] }}">{{ cat[0] }}</option>
+                            {% endfor %}
+                            {% else %}
+                            <option value="Investment Scams">Investment Scams</option>
+                            <option value="Mobile & SMS Scams">Mobile & SMS Scams</option>
+                            <option value="Online Payment Fraud">Online Payment Fraud</option>
+                            <option value="Phishing & Identity Theft">Phishing & Identity Theft</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Platform Used *</label>
+                        <select name="platform" class="form-select" required>
+                            <option value="">-- Select Platform --</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Viber">Viber</option>
+                            <option value="SMS">SMS</option>
+                            <option value="Phone Call">Phone Call</option>
+                            <option value="Email">Email</option>
+                            <option value="Website">Website</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Brief Title *</label>
+                        <input type="text" name="title" class="form-input"
+                            placeholder="e.g., Fake lottery SMS from unknown number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea name="description" class="form-textarea"
+                            placeholder="Describe the scam in detail: what happened, when, how they contacted you, what they asked for..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Contact Number/Details (if any)</label>
+                        <input type="text" name="contact_number" class="form-input"
+                            placeholder="Scammer's phone number, email, or social media handle">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Scammer Details</label>
+                        <input type="text" name="scammer_details" class="form-input"
+                            placeholder="Any additional information about the scammer">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Screenshots (Optional)</label>
+                        <div class="file-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag files here</p>
+                            <input type="file" name="evidence_files" multiple accept="image/*,.pdf"
+                                style="display: none;" id="fileInput">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tab 4: Official Contacts -->
+            <div class="tab-content" id="contacts">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem; text-align: center;">How to Report - Official
+                    Contacts</h2>
+                <div class="contacts-grid">
+                    {% for contact in official_contacts %}
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="contact-name">{{ contact.name }}</h3>
+                        <div class="contact-info">
+                            <a href="tel:{{ contact.phone }}" class="contact-link">
+                                <i class="fas fa-phone"></i> {{ contact.phone }}
+                            </a>
+                            {% if contact.emergency %}
+                            <a href="tel:{{ contact.emergency }}" class="contact-link" style="color: var(--danger);">
+                                <i class="fas fa-exclamation-circle"></i> Emergency: {{ contact.emergency }}
+                            </a>
+                            {% endif %}
+                            <a href="mailto:{{ contact.email }}" class="contact-link">
+                                <i class="fas fa-envelope"></i> {{ contact.email }}
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Tab 5: Verified Feed -->
+            <div class="tab-content" id="feed">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Official Authority Updates</h2>
+                <div class="feed-list">
+                    {% for item in verified_feed %}
+                    <div class="feed-item">
+                        <div class="feed-icon">
+                            <i class="fas {{ item.icon }}"></i>
+                        </div>
+                        <div class="feed-content">
+                            <div class="feed-source">{{ item.source }}</div>
+                            <p class="feed-text">{{ item.text }}</p>
+                            <div class="feed-meta">
+                                <span><i class="far fa-clock"></i> {{ item.date }}</span>
+                                {% if item.url and item.url != '#' %}
+                                <a href="{{ item.url }}" target="_blank" class="feed-link">
+                                    Visit Official Site <i class="fas fa-external-link-alt"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Tab 6: Red Flag Checklist -->
+            <div class="tab-content" id="checklist">
+                <div class="checklist-container">
+                    <div class="checklist-intro">
+                        <h3>🚩 Red Flag Scam Assessment</h3>
+                        <p>Answer these questions about an offer you received to check if it shows typical scam
+                            behaviors</p>
+                    </div>
+
+                    <form id="redFlagForm">
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Does it create urgent pressure to act immediately?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Are they asking for upfront payment for a prize or opportunity?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Do they promise returns that seem too good to be true?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Are they asking for personal information (passwords, OTPs, card details)?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Is the contact from an unverified or suspicious source?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Are they threatening consequences if you don't comply?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Do they claim to be from an official organization but use unofficial contact methods?
+                            </label>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">
+                                <input type="checkbox" class="checkbox-custom red-flag" value="1">
+                                Are they asking you to keep the offer secret or not tell anyone?
+                            </label>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="calculateRisk()">
+                            <i class="fas fa-calculator"></i> Calculate Risk Level
+                        </button>
+                    </form>
+
+                    <div class="result-box" id="resultBox">
+                        <div class="result-icon" id="resultIcon"></div>
+                        <div class="result-title" id="resultTitle"></div>
+                        <div class="result-description" id="resultDescription"></div>
+                        <button class="btn btn-primary"
+                            onclick="document.getElementById('redFlagForm').reset(); document.getElementById('resultBox').classList.remove('show');">
+                            Check Another Offer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+
+            categoryCards.forEach(card => {
+                const categoryName = card.querySelector('.category-name').textContent.toLowerCase();
+                const description = card.querySelector('.category-description').textContent.toLowerCase();
+
+                if (categoryName.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // File upload UI
+        const fileUpload = document.querySelector('.file-upload');
+        const fileInput = document.getElementById('fileInput');
+
+        fileUpload.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 0) {
+                fileUpload.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <p>${files.length} file(s) selected</p>
+                `;
+            }
+        });
+
+        // Red Flag Assessment
+        function calculateRisk() {
+            const checkboxes = document.querySelectorAll('.red-flag:checked');
+            const count = checkboxes.length;
+            const resultBox = document.getElementById('resultBox');
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+
+            resultBox.classList.remove('high-risk', 'medium-risk', 'low-risk');
+
+            if (count >= 5) {
+                resultBox.classList.add('show', 'high-risk');
+                resultIcon.innerHTML = '🚨';
+                resultTitle.textContent = 'HIGH RISK - Likely a SCAM!';
+                resultDescription.textContent = 'This shows multiple red flags typical of scams. DO NOT proceed. Report this immediately to authorities.';
+            } else if (count >= 3) {
+                resultBox.classList.add('show', 'medium-risk');
+                resultIcon.innerHTML = '⚠️';
+                resultTitle.textContent = 'MEDIUM RISK - Be Very Careful';
+                resultDescription.textContent = 'Several warning signs detected. Verify thoroughly before taking any action. When in doubt, consult with authorities.';
+            } else if (count >= 1) {
+                resultBox.classList.add('show', 'medium-risk');
+                resultIcon.innerHTML = '⚡';
+                resultTitle.textContent = 'CAUTION - Some Red Flags Detected';
+                resultDescription.textContent = 'While not definitive, there are some concerns. Proceed with extreme caution and verify all details.';
+            } else {
+                resultBox.classList.add('show', 'low-risk');
+                resultIcon.innerHTML = '✅';
+                resultTitle.textContent = 'LOW RISK';
+                resultDescription.textContent = 'No major red flags detected based on your answers. However, always stay vigilant and verify before sharing personal information.';
+            }
+        }
+
+        // Category card click
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                window.location.href = `{{ url_for('public_database') }}?filter=${encodeURIComponent(category)}`;
+            });
+        });
+    </script>
+</body>
+
+</html>

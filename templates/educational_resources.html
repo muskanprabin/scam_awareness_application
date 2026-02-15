@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Resources - ScamAlert Nepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #4a4a4a;
+            --accent: #0066cc;
+            --bg: #ffffff;
+            --bg-light: #f8f9fa;
+            --border: #e0e0e0;
+            --text: #212529;
+            --text-light: #6c757d;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .main {
+            padding: 40px 0;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .page-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--accent);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            transition: box-shadow 0.2s;
+        }
+
+        .resource-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .resource-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-container {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .quiz-question h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent);
+            background: #e3f2fd;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--accent);
+            background: #e3f2fd;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #d4edda;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .quiz-result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i> ScamAlert Nepal
+                </div>
+                <div class="nav-links">
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('public_database') }}">Database</a>
+                    <a href="{{ url_for('trending_scams') }}">Trending</a>
+                    <a href="{{ url_for('scam_map') }}">Map</a>
+                    <a href="{{ url_for('educational_resources') }}">Learn</a>
+                    <a href="{{ url_for('anonymous_report') }}">Report</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>Educational Resources</h1>
+                <p>Learn how to protect yourself from scams and stay safe online</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('tutorials')">Tutorials</button>
+                <button class="tab" onclick="showTab('quiz')">Awareness Quiz</button>
+                <button class="tab" onclick="showTab('downloads')">Downloads</button>
+            </div>
+
+            <div id="tutorials" class="tab-content active">
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="resource-title">Mobile & SMS Scam Prevention</h3>
+                        <p class="resource-description">Learn how to identify and avoid fake lottery messages, prize
+                            notifications, and SIM card frauds.</p>
+                        <a href="https://www.consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+                            target="_blank" class="resource-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3 class="resource-title">Online Payment Safety</h3>
+                        <p class="resource-description">Protect yourself from fake eSewa/Khalti payments and QR code
+                            scams.</p>
+                        <a href="https://www.esewa.com.np/security" target="_blank" class="resource-link">Read More <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 class="resource-title">Job Scam Awareness</h3>
+                        <p class="resource-description">Recognize fake foreign employment offers and advance fee job
+                            scams.</p>
+                        <a href="https://www.consumer.ftc.gov/articles/job-scams" target="_blank"
+                            class="resource-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="resource-title">Investment Scam Prevention</h3>
+                        <p class="resource-description">Avoid fake cryptocurrency schemes and high-return investment
+                            frauds.</p>
+                        <a href="https://www.investor.gov/protect-your-investments/fraud/types-fraud/cryptocurrency-fraud"
+                            target="_blank" class="resource-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="resource-title">Phishing Protection</h3>
+                        <p class="resource-description">Identify phishing emails and fake login pages to protect your
+                            identity.</p>
+                        <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+                            target="_blank" class="resource-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h3 class="resource-title">Social Media Safety</h3>
+                        <p class="resource-description">Stay safe from fake profiles, romance scams, and social media
+                            frauds.</p>
+                        <a href="https://www.consumer.ftc.gov/articles/what-you-need-know-about-romance-scams"
+                            target="_blank" class="resource-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <h2 style="margin-bottom: 25px;">Scam Awareness Quiz</h2>
+                    <div id="quizContent">
+                        <!-- Quiz questions will be loaded here -->
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="downloads" class="tab-content">
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3 class="resource-title">How to Avoid a Scam (Guide)</h3>
+                        <p class="resource-description">Comprehensive PDF guide covering all types of scams and
+                            prevention tips. Essential reading for staying safe online.</p>
+                        <a href="https://consumer.ftc.gov/system/files/consumer_ftc_gov/pdf/How-to-avoid-a-scam_English_August2023.pdf"
+                            download class="resource-link">Download PDF <i class="fas fa-download"></i></a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3 class="resource-title">Safe Internet Usage Guide</h3>
+                        <p class="resource-description">A comprehensive guidebook on safe internet usage with practical
+                            tips for protecting yourself and your family online.</p>
+                        <a href="https://childrenservices.go.ke/sites/default/files/%5BDownloads%5D/Safe%20Online%20-%20A%20Guidebook%20for%20Children%20on%20Safe%20Internet%20Usage.pdf"
+                            download class="resource-link">Download PDF <i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        const quizQuestions = [
+            {
+                question: "What should you do if you receive a message claiming you won a lottery you never entered?",
+                options: ["Reply immediately", "Ignore and delete it", "Share your personal details", "Forward to friends"],
+                correct: 1
+            },
+            {
+                question: "A job offer asks for advance payment for training. What should you do?",
+                options: ["Pay immediately", "Verify the company first", "Share your bank details", "Accept without verification"],
+                correct: 1
+            },
+            {
+                question: "You receive an email from your bank asking to verify your account. What should you do?",
+                options: ["Click the link immediately", "Contact your bank directly", "Reply with your password", "Forward the email"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                showResult();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            const html = `
+                <div class="quiz-question">
+                    <h3>Question ${currentQuestion + 1} of ${quizQuestions.length}</h3>
+                    <p style="margin-bottom: 15px;">${question.question}</p>
+                    <div class="quiz-options">
+                        ${question.options.map((option, index) => `
+                            <div class="quiz-option" onclick="selectOption(${index})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn" style="display: none;">Next Question</button>
+                </div>
+            `;
+            document.getElementById('quizContent').innerHTML = html;
+        }
+
+        function selectOption(selectedIndex) {
+            const question = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+
+            options.forEach((option, index) => {
+                option.onclick = null;
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (selectedIndex === question.correct) {
+                score++;
+            }
+
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function showResult() {
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            const html = `
+                <div class="quiz-result ${percentage >= 70 ? 'success' : ''}">
+                    <h3>Quiz Complete!</h3>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">You scored ${score} out of ${quizQuestions.length} (${percentage}%)</p>
+                    ${percentage >= 70 ? '<p style="margin-top: 10px;">Great job! You have good scam awareness.</p>' : '<p style="margin-top: 10px;">Keep learning! Review our tutorials to improve your knowledge.</p>'}
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="startQuiz()">Retake Quiz</button>
+                </div>
+            `;
+            document.getElementById('quizContent').innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

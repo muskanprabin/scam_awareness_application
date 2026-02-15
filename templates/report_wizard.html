@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Scam - ScamAlert Nepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #4a4a4a;
+            --accent: #0066cc;
+            --bg: #ffffff;
+            --bg-light: #f8f9fa;
+            --border: #e0e0e0;
+            --text: #212529;
+            --text-light: #6c757d;
+            --success: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .wizard-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .wizard-header {
+            margin-bottom: 30px;
+        }
+
+        .wizard-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .wizard-header p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-light);
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 0.3s;
+            width: 33.33%;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .step.active .step-label {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 4px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--accent);
+            background: #f0f7ff;
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--accent);
+            background: #e6f2ff;
+        }
+
+        .file-upload-icon {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .file-upload-text {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .file-upload-hint {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .file-list {
+            margin-top: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--bg-light);
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .file-item i {
+            color: var(--accent);
+        }
+
+        .file-item-name {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .file-item-remove {
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .wizard-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .flash {
+            padding: 12px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .flash.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+
+        .flash.danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="wizard-card">
+            <div class="wizard-header">
+                <h1><i class="fas fa-shield-alt"></i> Report a Scam</h1>
+                <p>Help protect others by reporting scams. Follow the steps below.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Category</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Evidence</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Preview</div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('submit_report') }}" enctype="multipart/form-data" id="reportForm">
+                <!-- Step 1: Category -->
+                <div class="step-content active" id="content1">
+                    <div class="form-group">
+                        <label for="scam_type">Scam Type *</label>
+                        <select id="scam_type" name="scam_type" required>
+                            <option value="">Select scam type...</option>
+                            {% for category in categories %}
+                            <option value="{{ category[0] }}">{{ category[0] }}</option>
+                            {% endfor %}
+                        </select>
+                        <small>Choose the category that best describes the scam</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Report Title *</label>
+                        <input type="text" id="title" name="title" required placeholder="Brief description of the scam">
+                        <small>Keep it concise and descriptive</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority Level</label>
+                        <select id="priority" name="priority">
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <small>How urgent is this report?</small>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details -->
+                <div class="step-content" id="content2">
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" required
+                            placeholder="Describe what happened, how the scam worked, and any relevant details..."></textarea>
+                        <small>Be as detailed as possible. Include dates, amounts, and methods used.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location"
+                            placeholder="Province/District where scam occurred">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount_lost">Amount Lost (NPR)</label>
+                        <input type="number" id="amount_lost" name="amount_lost" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_number">Scammer Contact Info</label>
+                        <input type="text" id="contact_number" name="contact_number"
+                            placeholder="Phone number, email, or social media">
+                        <small>Any information that might help identify the scammer</small>
+                    </div>
+                </div>
+
+                <!-- Step 3: Evidence -->
+                <div class="step-content" id="content3">
+                    <div class="form-group">
+                        <label>Upload Evidence (Optional)</label>
+                        <div class="file-upload-area" id="uploadArea">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">Click to upload or drag and drop</div>
+                            <div class="file-upload-hint">Images, screenshots, documents (Max 5MB per file)</div>
+                            <input type="file" id="evidence_files" name="evidence_files" multiple accept="image/*,.pdf"
+                                style="display: none;">
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scammer_details">Additional Scammer Details</label>
+                        <textarea id="scammer_details" name="scammer_details"
+                            placeholder="Any additional information about the scammer..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 4: Preview -->
+                <div class="step-content" id="content4">
+                    <h3>Report Preview</h3>
+                    <p class="mb-3 text-muted">Please review your report details before submitting.</p>
+
+                    <div class="preview-section"
+                        style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #dee2e6;">
+                        <div class="form-group">
+                            <label><strong>Title:</strong></label>
+                            <span id="preview_title"></span>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Category:</strong></label>
+                            <span id="preview_type"></span>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Priority:</strong></label>
+                            <span id="preview_priority" style="text-transform: capitalize;"></span>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Description:</strong></label>
+                            <p id="preview_description" style="white-space: pre-wrap; margin-top: 5px;"></p>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Details:</strong></label>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li>Location: <span id="preview_location">N/A</span></li>
+                                <li>Amount Lost: <span id="preview_amount">N/A</span></li>
+                                <li>Contact Info: <span id="preview_contact">N/A</span></li>
+                            </ul>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Scammer Details:</strong></label>
+                            <p id="preview_scammer" style="white-space: pre-wrap; margin-top: 5px;">N/A</p>
+                        </div>
+                        <div class="form-group">
+                            <label><strong>Evidence Files:</strong></label>
+                            <div id="preview_files">None</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-actions">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="previousStep()"
+                        style="display: none;">Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Submit
+                        Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        let uploadedFiles = [];
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateSteps() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepEl = document.getElementById('step' + i);
+                const contentEl = document.getElementById('content' + i);
+
+                if (i < currentStep) {
+                    stepEl.classList.remove('active');
+                    stepEl.classList.add('completed');
+                    contentEl.classList.remove('active');
+                } else if (i === currentStep) {
+                    stepEl.classList.add('active');
+                    stepEl.classList.remove('completed');
+                    contentEl.classList.add('active');
+                } else {
+                    stepEl.classList.remove('active', 'completed');
+                    contentEl.classList.remove('active');
+                }
+            }
+
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'block' : 'none';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'block' : 'none';
+
+            updateProgress();
+        }
+
+        function nextStep() {
+            // Validate current step
+            if (currentStep === 1) {
+                if (!document.getElementById('scam_type').value || !document.getElementById('title').value) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+            } else if (currentStep === 2) {
+                if (!document.getElementById('description').value) {
+                    alert('Please provide a description');
+                    return;
+                }
+            }
+
+            if (currentStep < totalSteps) {
+                currentStep++;
+                if (currentStep === 4) {
+                    populatePreview();
+                }
+                updateSteps();
+            }
+        }
+
+        function populatePreview() {
+            document.getElementById('preview_title').textContent = document.getElementById('title').value;
+            document.getElementById('preview_type').textContent = document.getElementById('scam_type').value;
+            document.getElementById('preview_priority').textContent = document.getElementById('priority').value;
+            document.getElementById('preview_description').textContent = document.getElementById('description').value;
+
+            document.getElementById('preview_location').textContent = document.getElementById('location').value || 'N/A';
+            document.getElementById('preview_amount').textContent = document.getElementById('amount_lost').value ? 'NPR ' + document.getElementById('amount_lost').value : 'N/A';
+            document.getElementById('preview_contact').textContent = document.getElementById('contact_number').value || 'N/A';
+            document.getElementById('preview_scammer').textContent = document.getElementById('scammer_details').value || 'N/A';
+
+            const filesDiv = document.getElementById('preview_files');
+            if (uploadedFiles.length > 0) {
+                filesDiv.innerHTML = uploadedFiles.map(f => `<span class="badge badge-info" style="margin-right: 5px;"><i class="fas fa-file"></i> ${f.name}</span>`).join('');
+            } else {
+                filesDiv.textContent = 'None';
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateSteps();
+            }
+        }
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('evidence_files');
+        const fileList = document.getElementById('fileList');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File ' + file.name + ' is too large. Maximum size is 5MB.');
+                    return;
+                }
+
+                uploadedFiles.push(file);
+                displayFile(file);
+            });
+        }
+
+        function displayFile(file) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <i class="fas fa-file-image"></i>
+                <span class="file-item-name">${file.name}</span>
+                <span class="file-item-remove" onclick="removeFile('${file.name}')">
+                    <i class="fas fa-times"></i>
+                </span>
+            `;
+            fileList.appendChild(fileItem);
+        }
+
+        function removeFile(fileName) {
+            uploadedFiles = uploadedFiles.filter(f => f.name !== fileName);
+            fileList.innerHTML = '';
+            uploadedFiles.forEach(displayFile);
+        }
+
+        // Update file input when form is submitted
+        document.getElementById('reportForm').addEventListener('submit', function (e) {
+            const dataTransfer = new DataTransfer();
+            uploadedFiles.forEach(file => {
+                dataTransfer.items.add(file);
+            });
+            fileInput.files = dataTransfer.files;
+        });
+
+        updateSteps();
+    </script>
+</body>
+
+</html>

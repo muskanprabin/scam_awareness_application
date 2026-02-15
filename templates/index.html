@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Scam Awareness System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #10b981;
+  --secondary-dark: #0d9668;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --light: #f8fafc;
+  --dark: #1e293b;
+  --gray: #64748b;
+  --gray-light: #e2e8f0;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.logo i {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 160px 0 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-top: 60px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="white"/></svg>');
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Stats Section */
+.stats-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-top: 5px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-card .number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.stat-card .trend {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.trend.up i {
+  color: var(--secondary);
+}
+
+.trend.down i {
+  color: var(--danger);
+}
+
+/* Section Titles */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  color: var(--dark);
+  margin-bottom: 15px;
+}
+
+.section-title p {
+  color: var(--gray);
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  margin: 15px auto 0 auto;
+  border-radius: 2px;
+}
+
+/* Scam Types */
+.scam-types-section {
+  padding: 80px 0;
+  background: var(--light);
+}
+
+.scam-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.scam-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-left: 5px solid;
+  position: relative;
+  overflow: hidden;
+}
+
+.scam-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+
+.scam-card.mobile {
+  border-left-color: var(--primary);
+}
+
+.scam-card.online {
+  border-left-color: var(--secondary);
+}
+
+.scam-card.job {
+  border-left-color: var(--warning);
+}
+
+.scam-card.investment {
+  border-left-color: var(--danger);
+}
+
+.scam-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--light);
+}
+
+.scam-card.mobile .scam-icon {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.scam-card.online .scam-icon {
+  color: var(--secondary);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.scam-card.job .scam-icon {
+  color: var(--warning);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.scam-card.investment .scam-icon {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.scam-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: var(--dark);
+}
+
+.scam-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.scam-card li {
+  margin-bottom: 12px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.scam-card li::before {
+  content: '⚠️';
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.scam-card .report-count {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 15px;
+  background: var(--light);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+/* FAQ */
+.faq-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--gray-light);
+  transition: var(--transition);
+}
+
+.faq-item:hover {
+  border-color: var(--primary);
+}
+
+.faq-question {
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--dark);
+  background: var(--light);
+}
+
+.faq-question i {
+  transition: transform 0.3s;
+  color: var(--primary);
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 25px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  color: var(--gray);
+}
+
+.faq-item.active .faq-answer {
+  padding: 20px 25px;
+  max-height: 500px;
+}
+
+/* Emergency Contacts */
+.emergency-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.contact-item {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.contact-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.contact-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.contact-item strong {
+  display: block;
+  color: var(--dark);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.contact-item .number {
+  font-size: 1.5rem;
+  color: var(--danger);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.contact-item p {
+  color: var(--gray);
+  font-size: 0.95rem;
+}
+
+/* Support Section */
+.support-section {
+  padding: 80px 0;
+  text-align: center;
+  background: white;
+}
+
+.support-box {
+  max-width: 700px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white;
+  padding: 50px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+}
+
+.support-box h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+.support-box p {
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.support-email {
+  display: inline-block;
+  background: white;
+  color: var(--primary);
+  padding: 15px 30px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  margin-top: 15px;
+}
+
+.support-email:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer */
+.footer {
+  background: var(--dark);
+  color: white;
+  padding: 60px 0 30px 0;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.footer-logo i {
+  color: var(--secondary);
+}
+
+.footer-about p {
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.footer-links h3, .footer-contact h3 {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: white;
+  padding-left: 5px;
+}
+
+.footer-contact p {
+  color: #cbd5e1;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #334155;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive */
+@media(max-width: 992px) {
+  .hero h1 { font-size: 2.5rem; }
+  .hero p { font-size: 1.1rem; }
+  .section-title h2 { font-size: 2rem; }
+}
+
+@media(max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .hero {
+    padding: 140px 0 80px 0;
+  }
+  
+  .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1rem; }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 576px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .scam-types {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .support-box {
+    padding: 30px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i>
+        <span>ScamAlert Nepal</span>
+      </div>
+      
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="{{ url_for('public_database') }}">Database</a>
+        <a href="{{ url_for('trending_scams') }}">Trending</a>
+        <a href="{{ url_for('scam_map') }}">Map</a>
+        <a href="{{ url_for('educational_resources') }}">Learn</a>
+        <a href="{{ url_for('anonymous_report') }}">Report</a>
+        <a href="{{ url_for('about') }}">About</a>
+      </div>
+      
+      <div class="auth-buttons">
+        <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Stay Alert, Report Scams, Protect Nepal</h1>
+    <p>A comprehensive platform to report scams, access verified information, and safeguard yourself and your community from fraud in Nepal.</p>
+    <div class="hero-buttons">
+      <a href="#report" class="btn btn-secondary">
+        <i class="fas fa-exclamation-circle"></i> Report a Scam
+      </a>
+      <a href="#scams" class="btn btn-outline" style="color: white; border-color: white;">
+        <i class="fas fa-search"></i> Learn About Scams
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Registered Users</h3>
+        <div class="number">{{ total_users }}</div>
+        <div class="trend up"><i class="fas fa-arrow-up"></i> 12% this month</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-flag"></i>
+        </div>
+        <h3>Reports Submitted</h3>
+        <div class="number">{{ total_reports }}</div>
+        <div class="trend up"><i class="fas fa-arrow-up"></i> 8% this week</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3>Pending Reviews</h3>
+        <div class="number">{{ pending_reports }}</div>
+        <div class="trend down"><i class="fas fa-arrow-down"></i> 5% resolved</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Scams Prevented</h3>
+        <div class="number">1,240+</div>
+        <div class="trend up"><i class="fas fa-arrow-up"></i> 18% this month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Common Scams -->
+<section class="scam-types-section" id="scams">
+  <div class="container">
+    <div class="section-title">
+      <h2>Common Scams in Nepal</h2>
+      <p>Learn about the most prevalent scams reported across Nepal and how to protect yourself.</p>
+    </div>
+    
+    <div class="scam-types">
+      <div class="scam-card mobile">
+        <div class="scam-icon">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3>Mobile & SMS Scams</h3>
+        <ul>
+          <li>Fake lottery/prize notifications</li>
+          <li>SMS requiring payment for prize collection</li>
+          <li>Bank verification calls asking for sensitive data</li>
+          <li>OTP phishing attempts via calls/SMS</li>
+          <li>Fake SIM registration calls</li>
+        </ul>
+        <span class="report-count">1,240 reports this month</span>
+      </div>
+      
+      <div class="scam-card online">
+        <div class="scam-icon">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <h3>Online Payment Frauds</h3>
+        <ul>
+          <li>Fake eSewa/Khalti payment requests</li>
+          <li>QR code scams at shops/online</li>
+          <li>Fraudulent online shopping websites</li>
+          <li>Fake charity/donation drives</li>
+          <li>Online loan application scams</li>
+        </ul>
+        <span class="report-count">890 reports this month</span>
+      </div>
+      
+      <div class="scam-card job">
+        <div class="scam-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Job & Employment Scams</h3>
+        <ul>
+          <li>Fake foreign employment promises</li>
+          <li>Advance fee job placement scams</li>
+          <li>Pyramid/multi-level marketing schemes</li>
+          <li>Work-from-home frauds</li>
+          <li>Fake recruitment agencies</li>
+        </ul>
+        <span class="report-count">720 reports this month</span>
+      </div>
+      
+      <div class="scam-card investment">
+        <div class="scam-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Investment & Banking Scams</h3>
+        <ul>
+          <li>Fake high-return investment schemes</li>
+          <li>Phishing emails pretending to be banks</li>
+          <li>Fake cryptocurrency opportunities</li>
+          <li>Real estate fraud</li>
+          <li>Fake cooperative schemes</li>
+        </ul>
+        <span class="report-count">540 reports this month</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2>Frequently Asked Questions</h2>
+      <p>Find answers to common questions about scams and fraud prevention in Nepal.</p>
+    </div>
+    
+    <div class="faq-container">
+      <div class="faq-item active">
+        <div class="faq-question">
+          <span>What should I do if I receive a suspicious SMS claiming I won a lottery?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Do not respond or click any links. Forward the message to Nepal Telecom's spam reporting service at 9000. You can also report it to the Nepal Police Cyber Bureau via their website or mobile app. Never share personal or financial information with unknown contacts.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How can I verify if a foreign employment agency is legitimate?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Check the Department of Foreign Employment's official website for a list of licensed agencies. Always verify the agency's license number, and never pay large sums of money upfront. Legitimate agencies will have proper office addresses and verifiable references.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What steps should I take if I've already been scammed?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>1. Immediately contact your bank/financial institution if money was transferred.<br>2. File a report at the nearest police station.<br>3. Report to Nepal Police Cyber Bureau (01-4411210).<br>4. Change passwords for any compromised accounts.<br>5. Report the incident on this platform to help warn others.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How can I identify phishing emails or websites?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Look for these red flags: misspellings in the URL, generic greetings ("Dear Customer"), urgent requests for personal information, suspicious sender email addresses, and poor grammar/spelling. Legitimate organizations will never ask for passwords or sensitive data via email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Emergency Contacts -->
+<section class="emergency-section" id="emergency">
+  <div class="container">
+    <div class="section-title">
+      <h2>Emergency Contacts</h2>
+      <p>Important contacts for reporting scams and seeking immediate assistance.</p>
+    </div>
+    
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <strong>Nepal Police</strong>
+        <div class="number">100 / 1132</div>
+        <p>24/7 emergency hotline for immediate police assistance</p>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <strong>Cyber Bureau</strong>
+        <div class="number">01-4411210</div>
+        <p>Report cyber crimes, online fraud, and digital scams</p>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-university"></i>
+        </div>
+        <strong>Nepal Rastra Bank</strong>
+        <div class="number">01-4410158</div>
+        <p>Report banking fraud and financial scams</p>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-globe"></i>
+        </div>
+        <strong>Department of Foreign Employment</strong>
+        <div class="number">01-5555177</div>
+        <p>Report foreign employment related frauds</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Support Section -->
+<section class="support-section" id="report">
+  <div class="container">
+    <div class="support-box">
+      <h2>Need Help or Want to Report a Scam?</h2>
+      <p>Our team is here to assist you. Report scams to protect others, or seek guidance if you suspect fraudulent activity.</p>
+      
+      <div class="hero-buttons">
+        <a href="{{ url_for('submit_report') }}" class="btn btn-secondary pulse">
+          <i class="fas fa-exclamation-triangle"></i> Report a Scam Now
+        </a>
+        <a href="mailto:support@scamalertnepal.gov.np" class="support-email">
+          <i class="fas fa-envelope"></i> support@scamalertnepal.gov.np
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fas fa-shield-alt"></i>
+          <span>ScamAlert Nepal</span>
+        </div>
+        <p>A government-recognized initiative to combat fraud and scams across Nepal. We provide verified information, reporting tools, and educational resources to protect citizens.</p>
+        <div class="auth-buttons">
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Join Now</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#scams">Scam Types</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#emergency">Emergency Contacts</a></li>
+          <li><a href="{{ url_for('anonymous_report') }}">Report Scam</a></li>
+          <!-- About page link in footer -->
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-envelope"></i> support@scamalertnepal.gov.np</p>
+        <p><i class="fas fa-phone"></i> 01-4415000 (Helpline)</p>
+        <p><i class="fas fa-map-marker-alt"></i> Cyber Bureau, Police HQ, Kathmandu</p>
+        <p><i class="fas fa-clock"></i> Sun-Fri: 9 AM - 5 PM</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2023 ScamAlert Nepal. All rights reserved. | A joint initiative with Nepal Police Cyber Bureau</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggle functionality
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      // Close all other FAQ items
+      faqItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active');
+        }
+      });
+      
+      // Toggle current item
+      item.classList.toggle('active');
+    });
+  });
+  
+  // Smooth scrolling for anchor links (excluding About link)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if(targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if(targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+  
+  // Update stats with dynamic data (simulated for demo)
+  function updateStats() {
+    // In a real application, this would fetch from an API
+    const stats = {
+      total_users: "15,842",
+      total_reports: "8,329",
+      pending_reports: "1,203"
+    };
+    
+    // Update the numbers in the stats cards
+    document.querySelectorAll('.stat-card .number').forEach((el, index) => {
+      if(index === 0) el.textContent = stats.total_users;
+      if(index === 1) el.textContent = stats.total_reports;
+      if(index === 2) el.textContent = stats.pending_reports;
+    });
+  }
+  
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', updateStats);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Verification | ScamAlert Nepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 30px;
+            padding: 20px 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            margin-bottom: 20px;
+            background: white;
+            border: 1px solid var(--gray-200);
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .page-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .title-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .page-description {
+            color: var(--gray-600);
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .stat-card:nth-child(1)::before { background: var(--warning); }
+        .stat-card:nth-child(2)::before { background: var(--info); }
+        .stat-card:nth-child(3)::before { background: var(--secondary); }
+        .stat-card:nth-child(4)::before { background: var(--danger); }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .stat-icon.pending { background: #fef3c7; color: var(--warning); }
+        .stat-icon.investigating { background: #dbeafe; color: var(--info); }
+        .stat-icon.approved { background: #dcfce7; color: var(--secondary); }
+        .stat-icon.rejected { background: #fee2e2; color: var(--danger); }
+
+        .stat-title {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 5px;
+        }
+
+        /* Management Tools */
+        .management-tools {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .tools-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tools-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 300px;
+            flex: 1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: white;
+            min-width: 150px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0d9668;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        /* Reports Container */
+        .reports-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 40px;
+        }
+
+        .reports-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .reports-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .reports-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .total-count {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        .pagination {
+            display: flex;
+            gap: 5px;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray-300);
+            background: white;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover {
+            background: var(--gray-100);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Modern Reports Table */
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .modern-table thead {
+            background: var(--gray-50);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .modern-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modern-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-800);
+            vertical-align: top;
+        }
+
+        .modern-table tbody tr {
+            transition: var(--transition);
+        }
+
+        .modern-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        /* Report Details */
+        .report-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .report-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .report-description {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-investigating {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.95rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        /* Action Menu */
+        .action-menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+        }
+
+        .approve-btn {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .approve-btn:hover {
+            background: #0d9668;
+        }
+
+        .reject-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .reject-btn:hover {
+            background: #dc2626;
+        }
+
+        .view-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            color: var(--gray-300);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            color: var(--gray-700);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--gray-500);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            color: var(--gray-900);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-400);
+            padding: 5px;
+        }
+
+        .close-modal:hover {
+            color: var(--gray-600);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        /* Report Details in Modal */
+        .report-detail-section {
+            margin-bottom: 25px;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--gray-900);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .tools-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .reports-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .modern-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .action-menu {
+                flex-direction: column;
+            }
+        }
+
+        /* Footer */
+        .page-footer {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-200);
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+        
+        <div class="page-title">
+            <div class="title-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <h1>Report Verification</h1>
+        </div>
+        
+        <p class="page-description">
+            Review and verify scam reports submitted by users. Approve legitimate reports to add them to public warnings or reject false reports.
+        </p>
+    </div>
+
+    <div class="main-container">
+        <!-- Statistics Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="stat-title">Pending Reviews</div>
+                        <div class="stat-value" id="pendingCount">{{ pending_count }}</div>
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    Requires immediate attention
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon investigating">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div>
+                        <div class="stat-title">Investigating</div>
+                        <div class="stat-value" id="investigatingCount">{{ investigating_count }}</div>
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    Under review
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon approved">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <div class="stat-title">Approved</div>
+                        <div class="stat-value" id="approvedCount">{{ approved_count }}</div>
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    Verified scams
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon rejected">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div>
+                        <div class="stat-title">Rejected</div>
+                        <div class="stat-value" id="rejectedCount">{{ rejected_count }}</div>
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    False reports
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Tools -->
+        <div class="management-tools">
+            <div class="tools-header">
+                <h3>Filter & Search Reports</h3>
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchReports" placeholder="Search by title, description, or user...">
+                    </div>
+                    <select class="filter-select" id="filterStatus" onchange="filterReports()">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="investigating">Investigating</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <select class="filter-select" id="filterPriority" onchange="filterReports()">
+                        <option value="all">All Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="approveSelected()">
+                    <i class="fas fa-check"></i>
+                    Approve Selected
+                </button>
+                <button class="btn btn-danger" onclick="rejectSelected()">
+                    <i class="fas fa-times"></i>
+                    Reject Selected
+                </button>
+                <button class="btn btn-outline" onclick="exportReports()">
+                    <i class="fas fa-download"></i>
+                    Export to CSV
+                </button>
+                <button class="btn btn-secondary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Reports Table -->
+        <div class="reports-container">
+            <div class="reports-header">
+                <h3>All Reports</h3>
+                <div class="reports-info">
+                    <div class="total-count">{{ reports|length }} reports found</div>
+                    <div class="pagination">
+                        <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            {% if reports %}
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30px;">
+                            <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                        </th>
+                        <th>Report Details</th>
+                        <th style="width: 120px;">Status</th>
+                        <th style="width: 150px;">User</th>
+                        <th style="width: 120px;">Date</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsTable">
+                    {% for report in reports %}
+                    <tr class="report-row" 
+                        data-status="{{ report[3] }}" 
+                        data-priority="{{ report[8] if report|length > 8 else 'medium' }}"
+                        data-title="{{ report[1]|lower }}"
+                        data-description="{{ report[2]|lower }}">
+                        <td>
+                            <input type="checkbox" class="report-checkbox" data-report-id="{{ report[0] }}">
+                        </td>
+                        <td>
+                            <div class="report-details">
+                                <div class="report-title">{{ report[1] }}</div>
+                                <div class="report-meta">
+                                    <span><i class="fas fa-hashtag"></i> #{{ report[0] }}</span>
+                                    {% if report|length > 6 and report[6] %}
+                                    <span><i class="fas fa-map-marker-alt"></i> {{ report[6] }}</span>
+                                    {% endif %}
+                                    {% if report|length > 7 and report[7] %}
+                                    <span><i class="fas fa-tag"></i> {{ report[7] }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="report-description">
+                                    {{ report[2][:150] }}{% if report[2]|length > 150 %}...{% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ report[3] }}">
+                                {{ report[3]|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    {{ report_users[report[0]][0] if report[0] in report_users and report_users[report[0]] else 'U' }}
+                                </div>
+                                <div>
+                                    <div class="user-name">
+                                        {{ report_users[report[0]] if report[0] in report_users else 'Unknown User' }}
+                                    </div>
+                                    <div class="user-email">
+                                        {{ report_emails[report[0]] if report[0] in report_emails else '' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            {% if report|length > 4 and report[4] %}
+                                {{ report[4].strftime('%Y-%m-%d') }}
+                                <br>
+                                <small style="color: var(--gray-500);">{{ report[4].strftime('%H:%M') }}</small>
+                            {% else %}
+                                <span style="color: var(--gray-400);">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="action-menu">
+                                <button class="action-btn view-btn" onclick="viewReportDetails({{ report[0]|tojson }})">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                {% if report[3] == 'pending' or report[3] == 'investigating' %}
+                                <button class="action-btn approve-btn" onclick="approveReport({{ report[0]|tojson }})">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="action-btn reject-btn" onclick="rejectReport({{ report[0]|tojson }})">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                                {% else %}
+                                <span style="color: var(--gray-500); font-size: 0.85rem;">
+                                    Resolved
+                                </span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>No Reports Found</h3>
+                <p>There are no scam reports requiring verification at this time.</p>
+                <button class="btn btn-primary" onclick="refreshData()" style="margin-top: 20px;">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Quick Action Panel -->
+        <div class="management-tools">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+                <button class="btn btn-outline" onclick="assignToSelf()">
+                    <i class="fas fa-user-tag"></i>
+                    Assign Pending to Me
+                </button>
+                <button class="btn btn-outline" onclick="viewHighPriority()">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    View High Priority
+                </button>
+                <button class="btn btn-outline" onclick="generateVerificationReport()">
+                    <i class="fas fa-chart-bar"></i>
+                    Generate Report
+                </button>
+                <button class="btn btn-outline" onclick="clearAllFilters()">
+                    <i class="fas fa-filter"></i>
+                    Clear Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Details Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report Details</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p>© 2024 ScamAlert Nepal. Report verification data is logged for audit purposes. Last updated: {{ current_time.strftime('%Y-%m-%d %H:%M') if current_time else 'N/A' }}</p>
+    </div>
+
+    <script>
+        // Global variables
+        let selectedReports = new Set();
+
+        // Filter reports based on search and filters
+        function filterReports() {
+            const searchTerm = document.getElementById('searchReports').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const priorityFilter = document.getElementById('filterPriority').value;
+            const rows = document.querySelectorAll('.report-row');
+            
+            rows.forEach(row => {
+                const title = row.dataset.title;
+                const description = row.dataset.description;
+                const status = row.dataset.status;
+                const priority = row.dataset.priority;
+                
+                const matchesSearch = searchTerm === '' || 
+                    title.includes(searchTerm) || 
+                    description.includes(searchTerm);
+                const matchesStatus = statusFilter === 'all' || status === statusFilter;
+                const matchesPriority = priorityFilter === 'all' || priority === priorityFilter;
+                
+                row.style.display = (matchesSearch && matchesStatus && matchesPriority) ? '' : 'none';
+            });
+            
+            // Update count
+            const visibleRows = document.querySelectorAll('.report-row[style=""]').length;
+            document.querySelector('.total-count').textContent = `${visibleRows} reports found`;
+        }
+
+        // View report details
+        function viewReportDetails(reportId) {
+            // In a real application, this would fetch data from the server
+            // For now, we'll show a mockup
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="report-detail-section">
+                    <div class="detail-label">Report ID</div>
+                    <div class="detail-value">#${reportId}</div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Title</div>
+                    <div class="detail-value" id="modalTitle"></div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Full Description</div>
+                    <div class="detail-value" id="modalDescription"></div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Status</div>
+                    <div class="detail-value">
+                        <span class="status-badge status-pending" id="modalStatus">Pending</span>
+                    </div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Submitted By</div>
+                    <div class="detail-value" id="modalUser"></div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Submission Date</div>
+                    <div class="detail-value" id="modalDate"></div>
+                </div>
+                
+                <div class="report-detail-section">
+                    <div class="detail-label">Actions</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-success" onclick="approveReport(${reportId}); closeModal();">
+                            <i class="fas fa-check"></i> Approve Report
+                        </button>
+                        <button class="btn btn-danger" onclick="rejectReport(${reportId}); closeModal();">
+                            <i class="fas fa-times"></i> Reject Report
+                        </button>
+                        <button class="btn btn-outline" onclick="markAsInvestigating(${reportId}); closeModal();">
+                            <i class="fas fa-search"></i> Mark as Investigating
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // In production, fetch actual data from server
+            // For now, get data from table row
+            const row = document.querySelector(`tr[data-report-id="${reportId}"]`);
+            if (row) {
+                document.getElementById('modalTitle').textContent = row.querySelector('.report-title').textContent;
+                document.getElementById('modalDescription').textContent = row.querySelector('.report-title').textContent + " - Full details would be loaded from server.";
+                document.getElementById('modalUser').textContent = row.querySelector('.user-name').textContent;
+                document.getElementById('modalDate').textContent = row.cells[4].textContent;
+            }
+            
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('reportModal').classList.remove('active');
+        }
+
+        // Approve a single report
+        function approveReport(reportId) {
+            if (confirm('Are you sure you want to approve this report? This will mark it as verified and make it publicly visible.')) {
+                fetch(`{{ url_for('approve_report', report_id=0) }}`.replace('0', reportId), {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Report approved successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error approving report. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Network error. Please try again.');
+                });
+            }
+        }
+
+        // Reject a single report
+        function rejectReport(reportId) {
+            if (confirm('Are you sure you want to reject this report? This will mark it as invalid and remove it from pending reviews.')) {
+                fetch(`{{ url_for('reject_report', report_id=0) }}`.replace('0', reportId), {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Report rejected successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error rejecting report. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Network error. Please try again.');
+                });
+            }
+        }
+
+        // Mark as investigating
+        function markAsInvestigating(reportId) {
+            // This would require a new route in your Flask app
+            alert('Marking report as investigating...');
+            // In production: API call to update status
+        }
+
+        // Select/deselect all reports
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('.report-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+                if (selectAll.checked) {
+                    selectedReports.add(parseInt(checkbox.dataset.reportId));
+                } else {
+                    selectedReports.delete(parseInt(checkbox.dataset.reportId));
+                }
+            });
+            
+            updateSelectionCount();
+        }
+
+        // Update selection count
+        function updateSelectionCount() {
+            const checkboxes = document.querySelectorAll('.report-checkbox');
+            selectedReports.clear();
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedReports.add(parseInt(checkbox.dataset.reportId));
+                }
+            });
+            
+            document.getElementById('selectAll').checked = 
+                selectedReports.size === checkboxes.length && checkboxes.length > 0;
+        }
+
+        // Approve selected reports
+        function approveSelected() {
+            if (selectedReports.size === 0) {
+                alert('Please select at least one report to approve.');
+                return;
+            }
+            
+            if (confirm(`Approve ${selectedReports.size} selected report(s)? This action cannot be undone.`)) {
+                // In production, this would be a batch API call
+                alert(`Approving ${selectedReports.size} reports...`);
+                // For now, we'll approve one by one
+                selectedReports.forEach(reportId => {
+                    approveReport(reportId);
+                });
+            }
+        }
+
+        // Reject selected reports
+        function rejectSelected() {
+            if (selectedReports.size === 0) {
+                alert('Please select at least one report to reject.');
+                return;
+            }
+            
+            if (confirm(`Reject ${selectedReports.size} selected report(s)? This action cannot be undone.`)) {
+                // In production, this would be a batch API call
+                alert(`Rejecting ${selectedReports.size} reports...`);
+                // For now, we'll reject one by one
+                selectedReports.forEach(reportId => {
+                    rejectReport(reportId);
+                });
+            }
+        }
+
+        // Export reports
+        function exportReports() {
+            alert('Exporting reports to CSV...');
+            // In production, generate and download CSV file
+        }
+
+        // Refresh data
+        function refreshData() {
+            const btn = document.querySelector('[onclick="refreshData()"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        // Quick actions
+        function assignToSelf() {
+            alert('Assigning all pending reports to you...');
+            // In production: API call to assign reports
+        }
+
+        function viewHighPriority() {
+            document.getElementById('filterPriority').value = 'high';
+            filterReports();
+        }
+
+        function generateVerificationReport() {
+            alert('Generating verification report...');
+            // In production: Generate report with statistics
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchReports').value = '';
+            document.getElementById('filterStatus').value = 'all';
+            document.getElementById('filterPriority').value = 'all';
+            filterReports();
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add change event to checkboxes
+            document.querySelectorAll('.report-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateSelectionCount);
+            });
+            
+            // Add search input event
+            document.getElementById('searchReports').addEventListener('input', filterReports);
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + F to focus search
+                if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                    e.preventDefault();
+                    document.getElementById('searchReports').focus();
+                }
+                
+                // Escape to clear search
+                if (e.key === 'Escape') {
+                    document.getElementById('searchReports').value = '';
+                    filterReports();
+                }
+            });
+            
+            // Close modal on ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            
+            // Close modal when clicking outside
+            document.getElementById('reportModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('reportModal')) {
+                    closeModal();
+                }
+            });
+        });
+
+        // Auto-refresh every 60 seconds if there are pending reports
+        var hasPendingReports = {{ pending_count|default(0) }} > 0;
+        if (hasPendingReports) {
+            setTimeout(() => {
+                if (!document.hidden && confirm('New reports may have been submitted. Refresh now?')) {
+                    refreshData();
+                }
+            }, 60000);
+        }
+    </script>
+</body>
+</html>

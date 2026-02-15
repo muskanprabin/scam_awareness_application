@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Report Scam{% endblock %}
+
+{% block content %}
+<h1>Report a Scam</h1>
+<form>
+    <label for="scam_title">Scam Title:</label><br>
+    <input type="text" id="scam_title" name="scam_title" placeholder="Enter scam title"><br><br>
+
+    <label for="description">Description:</label><br>
+    <textarea id="description" name="description" placeholder="Describe the scam"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}
